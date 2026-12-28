@@ -2,7 +2,7 @@
 import ctypes as C
 from pathlib import Path
 import numpy as np
-from PIL import Image
+
 
 ENV=C.CFUNCTYPE(C.c_bool,C.c_uint,C.c_void_p)
 VIDEO=C.CFUNCTYPE(None,C.c_void_p,C.c_uint,C.c_uint,C.c_size_t)
@@ -69,7 +69,7 @@ class NES:
  def load(self,path):
   data=Path(path).read_bytes();buf=C.create_string_buffer(data)
   assert self.core.retro_unserialize(buf,len(data))
- def screenshot(self,path):Image.fromarray(self.frame).save(path)
+
  def close(self):self.core.retro_unload_game();self.core.retro_deinit()
 
 from pathlib import Path

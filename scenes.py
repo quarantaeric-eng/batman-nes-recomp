@@ -7,7 +7,7 @@ def snap(n):
  return parse(Path('tmp.state').read_bytes())
 import ctypes as C
 import numpy as np
-from PIL import Image
+
 n=NES(path,core)
 def v(buf,w,h,pitch):
  if buf:n.raw=C.string_at(buf,pitch*h)

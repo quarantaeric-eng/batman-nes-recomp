@@ -3,7 +3,7 @@ extern int hud[],under[];
 unsigned char *palData(),*bankData(),*tileData();
 extern unsigned char* ram();
 extern int stage;extern int Read(int);
-extern unsigned char _binary_initial_bin_start[] asm("__binary_initial_bin_start");
+extern unsigned char _binary_initial_bin_start[] asm("_binary_initial_bin_start");
 int mapCode(int x,int y,const unsigned char*m){
  int map=m[232];if(map>28)return 0;
  int px=x>>8,py=y/240;
