@@ -30,8 +30,8 @@ flags=["-O2","-std=gnu++14","-finput-charset=UTF-8","-I.","-I.."]
 run("g++",*flags,"-c","widecore.cpp","enemies.cpp")
 libs=["widecore.o","enemies.o","linked.o","films.o","-lgdi32","-lwinmm","-ld3d9"]
 run("g++",*flags,"-static","../launchtest.cpp",*libs,"-o","check.exe")
-run("g++",*flags,"-static","-s","-mwindows","../fixed.cpp",*libs,"-o","Batman-Panorama.exe")
+run("g++",*flags,"-static","-s","-mwindows","../fixed.cpp",*libs,"-o","Batman-NES-v0.1.0.exe")
 subprocess.run(["./check.exe"],check=True)
 for test in ["--films","--links","--rooms","--verify"]:
-    run("./Batman-Panorama.exe",test)
-print("OK",Path("Batman-Panorama.exe").resolve())
+    run("./Batman-NES-v0.1.0.exe",test)
+print("OK",Path("Batman-NES-v0.1.0.exe").resolve())

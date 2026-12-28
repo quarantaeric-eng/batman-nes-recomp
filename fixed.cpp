@@ -10,7 +10,7 @@ void Link();void Reset();void Frame(int);bool done();void Picture(bool);
 struct Pad{DWORD num;WORD buttons;BYTE lt,rt;SHORT lx,ly,rx,ry;};
 typedef DWORD(WINAPI *GetPad)(DWORD,Pad*);
 GetPad pad;
-#include "panorama.inc"
+#include "widescreen.inc"
 HWND win;bool wide=true;bool wasZoomed=false;
 bool active,full,stable=true,stop,quit;int crt=1;
 RECT old;

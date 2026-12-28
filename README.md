@@ -1,4 +1,4 @@
-# Batman NES Panorama
+# Batman NES — Recompilation PC v0.1.0
 
 Patch expérimental de recompilation pour Windows, destiné à la version japonaise de **Batman – The Video Game** sur NES.
 
@@ -18,7 +18,7 @@ py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe build.py "D:\Jeux\Batman (Japan).nes" "D:\RetroArch\cores\fceumm_libretro.dll"
 ```
 
-Après les contrôles, ouvrez **build/Batman-Panorama.exe**. Le dossier build contient des données de votre cartouche. Gardez-le en local, y compris les sources générées et l’exécutable.
+Après les contrôles, ouvrez **build/Batman-NES-v0.1.0.exe**. Le dossier build contient des données de votre cartouche. Gardez-le en local, y compris les sources générées et l’exécutable.
 
 ### Compatibilité des fichiers
 

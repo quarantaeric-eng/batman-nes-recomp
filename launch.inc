@@ -6,7 +6,7 @@ int lang=0,choice=0,oldButtons=0;
 void languageSetting(bool save){
  wchar_t path[MAX_PATH]={};DWORD n=GetEnvironmentVariableW(L"LOCALAPPDATA",path,MAX_PATH);
  if(!n||n>MAX_PATH-40)return;
- lstrcatW(path,L"\\BatmanPanorama-language.txt");
+ lstrcatW(path,L"\\BatmanNES-language.txt");
  FILE*f=_wfopen(path,save?L"wb":L"rb");if(!f)return;
  if(save)fputc('0'+lang,f);else{int i=fgetc(f)-'0';if(i>=0&&i<8)lang=i;}
  fclose(f);
