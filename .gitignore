@@ -1,0 +1,10 @@
+build/
+__pycache__/
+*.nes
+*.dll
+*.bin
+*.state
+*.exe
+*.o
+*.zip
+.venv/
