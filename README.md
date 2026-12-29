@@ -1,26 +1,30 @@
-# Batman NES — Recompilation PC v0.2.0
+# Batman NES — Recompilation PC v0.2.5
 
-**[Télécharger le lanceur Windows x64 (60 Ko)](https://github.com/quarantaeric-eng/batman-nes-recomp/raw/refs/heads/main/Windows/Batman-NES-v0.2.0.exe)**
+**[Télécharger pour Windows x64 · ZIP · 24,8 Mo](https://github.com/quarantaeric-eng/batman-nes-recomp/releases/download/v0.2.5/Batman-NES-v0.2.5-Windows-x64.zip)**
+
+**[Télécharger pour Linux x64 · TAR.GZ · 36,5 Mo](https://github.com/quarantaeric-eng/batman-nes-recomp/releases/download/v0.2.5/Batman-NES-v0.2.5-Linux-x64.tar.gz)**
+
+[Notes de version et empreintes SHA-256](https://github.com/quarantaeric-eng/batman-nes-recomp/releases/tag/v0.2.5) · [Dernière version à partager](https://github.com/quarantaeric-eng/batman-nes-recomp/releases/latest)
 
 ## Jouer avec sa ROM
 
-1. Placez le lanceur dans un dossier accessible en écriture, par exemple un dossier Jeux dans vos Documents.
-2. Ouvrez **Batman-NES-v0.2.0.exe** et sélectionnez votre ROM japonaise au format .nes. Si elle est dans le même dossier, le lanceur la détecte automatiquement. Vous pouvez aussi la glisser sur le lanceur.
-3. Laissez la fenêtre ouverte. Le jeu démarre après la préparation et les tests. Les fois suivantes, ouvrez le même lanceur, même hors ligne.
+1. Décompressez toute l’archive dans un dossier accessible en écriture. Gardez le sous-dossier `app` à côté du lanceur.
+2. Placez votre propre ROM japonaise `Batman (Japan).nes` dans le même dossier que le lanceur.
+3. Lancez `Batman-NES-v0.2.5.exe` sous Windows ou `./Batman-NES-v0.2.5` sous Linux.
 
-Windows 10 ou 11 x64 avec .NET Framework 4.8 est recommandé. Au premier lancement, prévoyez Internet, environ 105 Mo de téléchargements, plusieurs minutes de calcul et plusieurs Go libres pour la compilation. Aucun outil à installer manuellement. La ROM reste sur votre PC.
+Le moteur est précompilé. Au premier lancement, laissez la préparation des niveaux et des cinématiques se terminer. Elle se fait hors ligne, sans compilateur à installer. Conservez votre ROM et les données générées sur votre ordinateur.
 
-### Quel fichier partager ?
+## Nouveautés depuis la v0.2.2
 
-Partagez uniquement le lien du lanceur ci-dessus. Il contient les sources du patch. Le dossier Batman-NES-v0.2.0 créé à côté contient des données de votre cartouche, y compris dans le jeu généré. Conservez-le en local.
+- Correction des projectiles qui réapparaissaient derrière Batman en 16/9.
+- Colonnes latérales restaurées dans la première arène et écran Game Over recentré.
+- Munitions infinies en option, retour au titre et personnalisation des commandes du clavier et de la manette.
 
-Le lanceur est indépendant et non signé. Son empreinte SHA-256 est `175CB292BDB7F31749F9BA377ABFD9BBE5704EFB7EB79BEA1D77C2D773AFAD5F`.
+## Compatibilité et dépannage
 
-### Compatibilité et dépannage
+Seule la version japonaise de **Batman – The Video Game** sur NES est prise en charge. Aucune ROM n’est fournie. Si la détection échoue, vérifiez que le fichier `.nes` est décompressé et que son empreinte SHA-256 avec en-tête iNES correspond à `39b3982742429e9226de6d1f3eb86adb94fa54e77f416a635fa58a8e7c832093`.
 
-Seule la version japonaise de Batman – The Video Game sur NES est prise en charge. L’empreinte SHA-256 attendue pour la ROM iNES avec en-tête est `39b3982742429e9226de6d1f3eb86adb94fa54e77f416a635fa58a8e7c832093`. Décompressez votre propre fichier .nes avant de le sélectionner.
-
-Le lanceur télécharge Python portable depuis python.org, NumPy, py65 et Zig depuis PyPI, ainsi que FCEUmm depuis Libretro. Les empreintes des dépendances sont contrôlées. La version diffusée par Libretro peut changer. Si elle ne correspond plus aux versions validées, la préparation s’arrête. Consultez le fichier build/installation.log dans le dossier généré et signalez le message d’erreur sans joindre de ROM ni de fichiers du jeu.
+L’exécutable Windows est non signé. La version Linux a été testée sous Ubuntu 24.04 x86_64 via WSL. En cas d’erreur de préparation, consultez `app/import.log` et signalez le message sans joindre votre ROM ni les données extraites.
 
 ## Commandes
 
@@ -31,17 +35,17 @@ Sur **Jouer**, appuyez sur Start, A ou Entrée pour lancer le prologue, la Batmo
 | Déplacement | Flèches | Croix ou stick gauche |
 | Saut | X ou Espace | A |
 | Attaque | Z ou W | X |
-| Changement d’arme avec munitions | Maj | LB précédente, RB suivante |
+| Changement d’arme avec munitions | Q précédente, Maj (Windows) ou E (Linux) suivante | LB précédente, RB suivante |
 | Pause | Échap ou F1 | Start |
 | Valider ou revenir | Entrée ou Échap | A ou B |
 
-F2 bascule entre NES et 16/9, F3 change le filtre CRT, F5 la stabilisation des sprites, F6 le compteur FPS et F11 le plein écran. Huit langues sont proposées pour les menus et dialogues.
+F2 bascule entre NES et 16/9, F3 change le filtre CRT, F5 la stabilisation des sprites, F6 le compteur FPS et F11 le plein écran. Huit langues sont proposées pour les menus.
 
 ## Sources et limites
 
-Pour reconstruire le lanceur depuis les sources, utilisez Python 3 et la commande `python package.py` sous Windows avec le compilateur C# du .NET Framework. Le résultat est dans release/. Le fichier package.py énumère les fichiers embarqués. Aucun binaire du jeu, aucune capture, aucune musique et aucune ROM ne sont inclus dans le lanceur.
+Les scripts de compilation actuellement présents sur la branche principale correspondent à l’ancien lanceur Windows. Pour jouer à la v0.2.5, utilisez les archives précompilées en haut de cette page.
 
-La préparation utilise FCEUmm pour capturer les états de départ des 18 sections et les huit séquences audiovisuelles. translate.py traduit les blocs d’instructions de la ROM en C++ puis Zig les compile pour Windows x64. Le jeu utilise une couche de compatibilité pour les registres, la mémoire, le rendu et le son. Il ne charge pas FCEUmm en partie.
+La préparation utilise FCEUmm pour capturer les états de départ des 18 sections et les huit séquences audiovisuelles. Le moteur exécute les routines traduites en C++ avec une couche de compatibilité pour les registres, la mémoire, le rendu et le son. Il ne charge pas FCEUmm en partie.
 
 Les tests intégrés vérifient les séquences, les transitions simulées, les sections et un parcours du 1-1. La couverture des routines indirectes reste partielle, le son est approximatif et les seuils d’apparition des ennemis sont adaptés au 16/9.
 
