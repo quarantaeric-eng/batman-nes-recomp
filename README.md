@@ -1,20 +1,27 @@
-# Batman NES — Recompilation PC v0.2.5
+# Batman NES — Recompilation PC v0.2.12
 
-**[Télécharger pour Windows x64 · ZIP · 24,8 Mo](https://github.com/quarantaeric-eng/batman-nes-recomp/releases/download/v0.2.5/Batman-NES-v0.2.5-Windows-x64.zip)**
+**[Télécharger pour Windows x64 · ZIP · 27,9 Mio](https://github.com/quarantaeric-eng/batman-nes-recomp/releases/download/v0.2.12/Batman-NES-v0.2.12-Windows-x64.zip)**
 
-**[Télécharger pour Linux x64 · TAR.GZ · 36,5 Mo](https://github.com/quarantaeric-eng/batman-nes-recomp/releases/download/v0.2.5/Batman-NES-v0.2.5-Linux-x64.tar.gz)**
+**[Télécharger pour Linux x64 · TAR.GZ · 37,5 Mio](https://github.com/quarantaeric-eng/batman-nes-recomp/releases/download/v0.2.12/Batman-NES-v0.2.12-Linux-x64.tar.gz)**
 
-[Notes de version et empreintes SHA-256](https://github.com/quarantaeric-eng/batman-nes-recomp/releases/tag/v0.2.5) · [Dernière version à partager](https://github.com/quarantaeric-eng/batman-nes-recomp/releases/latest)
+[Notes de version et empreintes SHA-256](https://github.com/quarantaeric-eng/batman-nes-recomp/releases/tag/v0.2.12) · [Dernière version à partager](https://github.com/quarantaeric-eng/batman-nes-recomp/releases/latest)
 
 ## Jouer avec sa ROM
 
 1. Décompressez toute l’archive dans un dossier accessible en écriture. Gardez le sous-dossier `app` à côté du lanceur.
 2. Placez votre propre ROM japonaise `Batman (Japan).nes` dans le même dossier que le lanceur.
-3. Lancez `Batman-NES-v0.2.5.exe` sous Windows ou `./Batman-NES-v0.2.5` sous Linux.
+3. Lancez `Batman-NES-v0.2.12.exe` sous Windows ou `./Batman-NES-v0.2.12` sous Linux.
 
 Le moteur est précompilé. Au premier lancement, laissez la préparation des niveaux et des cinématiques se terminer. Elle se fait hors ligne, sans compilateur à installer. Conservez votre ROM et les données générées sur votre ordinateur.
 
-## Nouveautés depuis la v0.2.2
+## Nouveautés de la v0.2.12
+
+- Réapparition des ennemis lors des demi-tours en 16/9 et retour des deux jetpacks du 1-2. Certains ennemis peuvent s’activer plus tôt dans le champ élargi.
+- Écran titre animé et musique facultative dans `Music/intro.mp3`.
+- Menus Jouer, Charger et Options. Échap affiche les options sur la partie en pause.
+- LT/L2 enregistre une sauvegarde rapide et RT/R2 la recharge. Chaque nouvelle sauvegarde rapide remplace la précédente.
+
+## Autres améliorations
 
 - Correction des projectiles qui réapparaissaient derrière Batman en 16/9.
 - Colonnes latérales restaurées dans la première arène et écran Game Over recentré.
@@ -43,7 +50,7 @@ F2 bascule entre NES et 16/9, F3 change le filtre CRT, F5 la stabilisation des s
 
 ## Sources et limites
 
-Les scripts de compilation actuellement présents sur la branche principale correspondent à l’ancien lanceur Windows. Pour jouer à la v0.2.5, utilisez les archives précompilées en haut de cette page.
+Les scripts de compilation actuellement présents sur la branche principale correspondent à l’ancien lanceur Windows. Pour jouer à la v0.2.12, utilisez les archives précompilées en haut de cette page.
 
 La préparation utilise FCEUmm pour capturer les états de départ des 18 sections et les huit séquences audiovisuelles. Le moteur exécute les routines traduites en C++ avec une couche de compatibilité pour les registres, la mémoire, le rendu et le son. Il ne charge pas FCEUmm en partie.
 
