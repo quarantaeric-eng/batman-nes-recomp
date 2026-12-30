@@ -1,7 +1,9 @@
 import ctypes as C,os,sys,json,time,struct
 from pathlib import Path
 base=Path(__file__).resolve().parent
-os.chdir(base)
+managed='--rl' in sys.argv
+runtime=Path(os.environ['RECOMPLAUNCHER_DATA'])/'runtime' if managed else base
+os.chdir(runtime)
 sys.path.insert(0,str(base/'deps'))
 import pygame as pg
 g=C.CDLL(str(base/'batman.so'))
@@ -38,6 +40,11 @@ if '--test' in sys.argv:
  print('OK',pg.display.get_driver(),pg.mixer.get_init())
  pg.quit();sys.exit()
 lang=0;crt=0;wide=True;ammo=lives=god=False;stable=True;fps=False;sound=True
+if managed:
+ wide='--nes' not in sys.argv
+ fps='--fps' in sys.argv
+ sound='--mute' not in sys.argv
+ crt=int('--crt' in sys.argv and '--no-crt' not in sys.argv)
 choice=stage=selected=0;fresh=menu=True;clip=-1;pending=None;running=True
 fonts={}
 def text(s,x,y,size,color=(240,240,240),center=False):
@@ -88,7 +95,7 @@ page=0
 capture=False
 defaults=[[pg.K_RIGHT,pg.K_LEFT,pg.K_DOWN,pg.K_UP,pg.K_z,pg.K_x,pg.K_q,pg.K_e,pg.K_p],[14,13,12,11,2,0,9,10,4]]
 padnames=['A','B','X','Y','Back','Guide','Start','LS','RS','LB','RB','D-pad up','D-pad down','D-pad left','D-pad right']
-config=base/'controls.json'
+config=runtime/'controls.json'
 def allowed(d,k):
  return (k in range(15) and k not in (5,6)) if d else (k not in (pg.K_ESCAPE,pg.K_RETURN) and not pg.K_F1<=k<=pg.K_F12 and k>0 and bool(pg.key.name(k)))
 try:
@@ -132,7 +139,7 @@ def theme():
  if splash and sound and not playing:
   playing=True
   rain.set_volume(.70);rain.play(weather,-1)
-  path=base.parent/'Music'/'intro.mp3'
+  path=runtime.parent/'Music'/'intro.mp3'
   if path.is_file():
    try:
     pg.mixer.music.load(str(path));pg.mixer.music.set_volume(.47);pg.mixer.music.play(-1);music=True
@@ -153,7 +160,7 @@ studio=True
 boot=pg.time.get_ticks()
 home=False
 mainRows=[['Jouer', 'Charger', 'Options'], ['Play', 'Load', 'Options'], ['プレイ', 'ロード', 'オプション'], ['Spielen', 'Laden', 'Optionen'], ['Jugar', 'Cargar', 'Opciones'], ['Gioca', 'Carica', 'Opzioni'], ['Jogar', 'Carregar', 'Opções'], ['Spelen', 'Laden', 'Opties']]
-progress=base.parent/'progress.sav'
+progress=runtime.parent/'progress.sav'
 saved=-1
 try:
  data=progress.read_bytes()

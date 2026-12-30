@@ -30,6 +30,7 @@ extern bool unlimited,invincible,infiniteAmmo;
 int clipId=0;
 #include "city028.inc"
 #include "theme.inc"
+#include "launcher.inc"
 #include "launch031.inc"
 #include "returnslot.inc"
 static DWORD noticeTime;static const wchar_t*notice;
@@ -226,7 +227,15 @@ int verify(){wide=false;crt=0;int live=0,early=0;
  HMODULE mod=LoadLibraryExA("dwmapi.dll",NULL,0x800);
  Flush flush=mod?(Flush)GetProcAddress(mod,"DwmFlush"):NULL;
  bool sync=flush!=NULL;int fast=0;
- bool display=!strcmp(args,"--display");bool smoke=!strcmp(args,"--smoke");menu=!display&&!smoke;controlsFile(false);if(menu){loadProgress();languageSetting(false);splash=loadSky();}crt=1;audio.reset();HRESULT hrCOM=CoInitializeEx(NULL,COINIT_APARTMENTTHREADED);Weather weather;if(!smoke)audio.open();int ticks=0;double start=now();title();if(splash)bootLogo();if(!smoke)ShowWindow(win,SW_SHOW);else active=true;UpdateWindow(win);SetThreadPriority(GetCurrentThread(),THREAD_PRIORITY_ABOVE_NORMAL);timeBeginPeriod(1);
+ bool display=!strcmp(args,"--display");bool smoke=rlFlag(L"--smoke");menu=!display&&!smoke;controlsFile(false);if(menu){loadProgress();languageSetting(false);splash=loadSky();}crt=1;
+ if(managed){
+  wide=!rlFlag(L"--nes");
+  showStats=rlFlag(L"--fps");
+  if(rlFlag(L"--no-crt"))crt=0;
+  if(rlFlag(L"--crt"))crt=1;
+  if(rlFlag(L"--mute"))soundOn=false;
+ }
+ audio.reset();HRESULT hrCOM=CoInitializeEx(NULL,COINIT_APARTMENTTHREADED);Weather weather;if(!smoke)audio.open();int ticks=0;double start=now();title();if(splash)bootLogo();if(!smoke)ShowWindow(win,SW_SHOW);else active=true;UpdateWindow(win);SetThreadPriority(GetCurrentThread(),THREAD_PRIORITY_ABOVE_NORMAL);timeBeginPeriod(1);
  FILE*test=display?fopen("display.txt","w"):NULL;
  if(display&&!test)return 8;
  if(display){SendMessage(win,WM_KEYDOWN,VK_F11,0);RECT screen;GetClientRect(win,&screen);
@@ -277,7 +286,7 @@ int verify(){wide=false;crt=0;int live=0,early=0;
  if(t-nextFrame>dt)nextFrame=t;
  if(!display&&!smoke)saveProgress();try{Frame(display?1:input(buttons,queued));queued=0;audio.queue();
  if(done()){int target=ram()[136]/2;if(sceneFor(target)>0){play(sceneFor(target),target);continue;}if(target<18){requested=target;enterStage(target,true);}else if(ram()[136]==255){enterStage(stage,false);toggleMenu();repaint();}else stop=true;}
- }catch(int addr){stop=true;if(addr!=36){FILE*log=fopen("routine.log","a");if(log){fprintf(log,"%d %04x\n",stage,addr);fclose(log);}}}
+ }catch(int addr){stop=true;if(addr!=36){FILE*log=fopen(managed?"../logs/routine.log":"routine.log","a");if(log){fprintf(log,"%d %04x\n",stage,addr);fclose(log);}}}
  bool sent=false;
  if(!smoke&&!stop&&!gpu.failed&&(!notice||GetTickCount()-noticeTime>=950)){sent=gpu.present();if(!sent){gpu.release();gpu.failed=true;}}
  if(!sent)buildImage();

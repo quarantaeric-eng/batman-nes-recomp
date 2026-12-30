@@ -4,7 +4,7 @@ const wchar_t* labels[][12]={
 };
 int lang=0,choice=0,oldButtons=0;
 void languageSetting(bool save){
- wchar_t path[MAX_PATH]={};DWORD n=GetEnvironmentVariableW(L"LOCALAPPDATA",path,MAX_PATH);
+ wchar_t path[MAX_PATH]={};DWORD n=GetEnvironmentVariableW(managed?L"RECOMPLAUNCHER_DATA":L"LOCALAPPDATA",path,MAX_PATH);
  if(!n||n>MAX_PATH-40)return;
  lstrcatW(path,L"\\BatmanNES-language.txt");
  FILE*f=_wfopen(path,save?L"wb":L"rb");if(!f)return;

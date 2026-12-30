@@ -10,7 +10,10 @@ bool prepareGame(){
  return code==0&&loadcart();
 }
 int WINAPI WinMain(HINSTANCE inst,HINSTANCE,LPSTR args,int){
- if(!prepareGame()){MessageBoxW(NULL,L"Placez Batman (Japan).nes a cote du jeu. Si le probleme persiste, consultez app/import.log.",L"Batman NES v0.2.12",MB_ICONERROR);return 1;}
+ if(rlFlag(L"--prepare"))return rlPrepare();
+ managed=rlFlag(L"--rl");
+ if(managed){if(!rlEnter()||!loadcart())return 20;}
+ else if(!prepareGame()){MessageBoxW(NULL,L"Placez Batman (Japan).nes a cote du jeu. Si le probleme persiste, consultez app/import.log.",L"Batman NES v0.2.12",MB_ICONERROR);return 1;}
 
 
 
