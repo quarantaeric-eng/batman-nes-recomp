@@ -1,5 +1,21 @@
 # Batman NES — Recompilation PC v0.2.12
 
+<a href="https://recomplauncher.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
+
+## Jouer avec RecompLauncher
+
+Utilisez une archive contenant `recomplauncher.json` à sa racine. Les téléchargements historiques de la v0.2.12 ci-dessous sont autonomes et ne contiennent pas ce profil.
+
+1. Dans les outils développeur de RecompLauncher, ajoutez le dossier extrait du nouveau paquet local.
+2. Dans Easy Setup, sélectionnez votre propre ROM japonaise de Batman au format iNES (`.nes`, 262 160 octets). La préparation des niveaux et des cinématiques se fait hors ligne.
+3. Choisissez le format d’écran, le filtre CRT, le son et le compteur FPS puis lancez le jeu. F6 affiche les FPS pendant la partie.
+
+**Changement pour les installations gérées** — Les sauvegardes `progress.sav` et `quick.sav` vont dans `recompdata`. Les fichiers de la partie autonome restent à leur emplacement habituel. Le dossier `recompdata/runtime/build` conserve une copie privée de la ROM pour reconstruire les données après une mise à jour. Ne partagez pas ce dossier. Pour une musique personnelle, placez `intro.mp3` dans `recompdata/Music`. Les journaux d’import sont dans `recompdata/logs`.
+
+En dehors du lanceur, placez la ROM près de `Batman-NES.exe`, de `Batman-NES` ou de l’AppImage. L’AppImage autonome conserve ses données dans `$XDG_DATA_HOME/batman-nes` ou `~/.local/share/batman-nes`.
+
+## Téléchargements historiques
+
 **[Télécharger pour Windows x64 · ZIP · 27,9 Mio](https://github.com/quarantaeric-eng/batman-nes-recomp/releases/download/v0.2.12/Batman-NES-v0.2.12-Windows-x64.zip)**
 
 **[Télécharger pour Linux x64 · TAR.GZ · 37,5 Mio](https://github.com/quarantaeric-eng/batman-nes-recomp/releases/download/v0.2.12/Batman-NES-v0.2.12-Linux-x64.tar.gz)**
@@ -50,7 +66,7 @@ F2 bascule entre NES et 16/9, F3 change le filtre CRT, F5 la stabilisation des s
 
 ## Sources et limites
 
-Les scripts de compilation actuellement présents sur la branche principale correspondent à l’ancien lanceur Windows. Pour jouer à la v0.2.12, utilisez les archives précompilées en haut de cette page.
+La [compilation native et la fabrication des paquets](NATIVE.md) utilisent les sources du dossier native. Le script historique de la v0.2.0 reste disponible séparément.
 
 La préparation utilise FCEUmm pour capturer les états de départ des 18 sections et les huit séquences audiovisuelles. Le moteur exécute les routines traduites en C++ avec une couche de compatibilité pour les registres, la mémoire, le rendu et le son. Il ne charge pas FCEUmm en partie.
 
