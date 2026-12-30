@@ -1,0 +1,38 @@
+#include "generated/returncore.cpp"
+void coreTransfer(unsigned char*&ptr,bool load){
+#define FIELD(v) {if(load)memcpy(&(v),ptr,sizeof(v));else memcpy(ptr,&(v),sizeof(v));ptr+=sizeof(v);}
+FIELD(stage)
+FIELD(A)
+FIELD(X)
+FIELD(Y)
+FIELD(S)
+FIELD(ctl)
+FIELD(key)
+FIELD(joy)
+FIELD(vaddr)
+FIELD(control)
+FIELD(scroll)
+FIELD(scrollY)
+FIELD(C)
+FIELD(N)
+FIELD(Z)
+FIELD(V)
+FIELD(I)
+FIELD(latch)
+FIELD(gameOverScreen)
+FIELD(previousWeapon)
+FIELD(previousWide)
+FIELD(pendingShot)
+FIELD(shownShot)
+FIELD(entered)
+FIELD(staged)
+FIELD(shown)
+FIELD(pendingDX)
+FIELD(shownDX)
+FIELD(wide)
+FIELD(unlimited)
+FIELD(invincible)
+FIELD(infiniteAmmo)
+
+ if(load)memcpy(&mem,ptr,4392);else memcpy(ptr,&mem,4392);ptr+=4392;
+}

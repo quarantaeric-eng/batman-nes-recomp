@@ -1,0 +1,8 @@
+{L"Fran\u00e7ais",L"Jouer",L"Langue",L"Musique et effets",L"Plein \u00e9cran",L"Recommencer",L"Quitter",L"Oui",L"Non",L"Arme pr\u00e9c\u00e9dente / suivante",L"Retour",L"Niveau termin\u00e9"},
+{L"English",L"Play",L"Language",L"Music and effects",L"Fullscreen",L"Restart",L"Quit",L"On",L"Off",L"Previous / next weapon",L"Back",L"Level complete"},
+{L"\u65e5\u672c\u8a9e",L"\u30d7\u30ec\u30a4",L"\u8a00\u8a9e",L"\u97f3\u697d\u3068\u52b9\u679c\u97f3",L"\u5168\u753b\u9762",L"\u30ea\u30b9\u30bf\u30fc\u30c8",L"\u7d42\u4e86",L"\u30aa\u30f3",L"\u30aa\u30d5",L"\u524d\u306e\u6b66\u5668 / \u6b21\u306e\u6b66\u5668",L"\u623b\u308b",L"\u30b9\u30c6\u30fc\u30b8\u30af\u30ea\u30a2"},
+{L"Deutsch",L"Spielen",L"Sprache",L"Musik und Effekte",L"Vollbild",L"Neustart",L"Beenden",L"Ein",L"Aus",L"Vorige / n\u00e4chste Waffe",L"Zur\u00fcck",L"Level geschafft"},
+{L"Espa\u00f1ol",L"Jugar",L"Idioma",L"M\u00fasica y efectos",L"Pantalla completa",L"Reiniciar",L"Salir",L"S\u00ed",L"No",L"Arma anterior / siguiente",L"Volver",L"Nivel completado"},
+{L"Italiano",L"Gioca",L"Lingua",L"Musica ed effetti",L"Schermo intero",L"Ricomincia",L"Esci",L"S\u00ec",L"No",L"Arma precedente / successiva",L"Indietro",L"Livello completato"},
+{L"Portugu\u00eas",L"Jogar",L"Idioma",L"M\u00fasica e efeitos",L"Tela cheia",L"Reiniciar",L"Sair",L"Sim",L"N\u00e3o",L"Arma anterior / seguinte",L"Voltar",L"Fase conclu\u00edda"},
+{L"Nederlands",L"Spelen",L"Taal",L"Muziek en effecten",L"Volledig scherm",L"Opnieuw",L"Afsluiten",L"Aan",L"Uit",L"Vorig / volgend wapen",L"Terug",L"Level voltooid"}
