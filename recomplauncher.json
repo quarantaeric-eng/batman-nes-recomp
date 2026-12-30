@@ -1,0 +1,163 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Batman NES",
+  "repo": "quarantaeric-eng/batman-nes-recomp",
+  "inputs": [
+    {
+      "id": "game",
+      "role": "game",
+      "label": "Batman (Japan) — NES (.nes, iNES, 262160 bytes)",
+      "formats": [
+        {
+          "type": "file",
+          "extensions": [
+            "nes"
+          ]
+        }
+      ]
+    }
+  ],
+  "start": {
+    "program": [
+      "Batman-NES.exe",
+      "Batman-NES-v0.2.12-Linux-x86_64.AppImage",
+      "Batman-NES"
+    ],
+    "args": [
+      "--rl"
+    ],
+    "opens": "game"
+  },
+  "prepare": {
+    "program": [
+      "Batman-NES.exe",
+      "Batman-NES-v0.2.12-Linux-x86_64.AppImage",
+      "Batman-NES"
+    ],
+    "args": [
+      "--prepare",
+      "--game={input:game}"
+    ],
+    "label": "Prepare stages and cinematics offline",
+    "keeps_copy": true,
+    "done": [
+      "{data}/runtime/build/initial.bin",
+      "{data}/runtime/build/films.bin",
+      "{data}/runtime/build/game.nes",
+      "{data}/runtime/build/ready.txt",
+      "{data}/runtime/studio.bgr",
+      "{data}/runtime/city.bgr",
+      "{data}/runtime/title0.bgr",
+      "{data}/runtime/title1.bgr",
+      "{data}/runtime/storm.wav"
+    ]
+  },
+  "saves": [
+    "{data}/progress.sav",
+    "{data}/quick.sav"
+  ],
+  "folders": {
+    "game": [
+      {
+        "path": "{data}/runtime/build"
+      }
+    ],
+    "logs": [
+      {
+        "path": "{data}/logs"
+      }
+    ],
+    "music": [
+      {
+        "path": "{data}/Music"
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "music",
+      "label": "Open Intro Music Folder",
+      "open": "music"
+    }
+  ],
+  "exit_codes": {
+    "20": "Run Easy Setup again to restore missing game data."
+  },
+  "settings": [
+    {
+      "id": "aspect",
+      "label": "Aspect ratio",
+      "in": "args",
+      "choices": [
+        {
+          "label": "16:9",
+          "args": []
+        },
+        {
+          "label": "4:3",
+          "args": [
+            "--nes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crt",
+      "label": "CRT filter",
+      "in": "args",
+      "choices": [
+        {
+          "label": "Game default",
+          "args": []
+        },
+        {
+          "label": "Off",
+          "args": [
+            "--no-crt"
+          ]
+        },
+        {
+          "label": "On",
+          "args": [
+            "--crt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fps",
+      "label": "FPS counter",
+      "in": "args",
+      "choices": [
+        {
+          "label": "Off",
+          "args": []
+        },
+        {
+          "label": "On",
+          "args": [
+            "--fps"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sound",
+      "label": "Music and effects",
+      "in": "args",
+      "choices": [
+        {
+          "label": "On",
+          "args": []
+        },
+        {
+          "label": "Off",
+          "args": [
+            "--mute"
+          ]
+        }
+      ]
+    }
+  ]
+}
