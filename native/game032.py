@@ -16,7 +16,7 @@ names="1-1 1-2 1-3 2-1 2-2 2-3 2-4 3-1 3-2 3-3 3-4 4-1 4-2 4-3 4-4 5-1 5-2 5-3".
 cuts={0:1,3:2,7:3,11:4,15:5,17:6,18:7}
 pg.mixer.pre_init(48000,-16,1,512)
 pg.init()
-pg.display.set_caption('Batman NES v0.2.12 | Linux')
+pg.display.set_caption('Batman NES v0.2.13 | Linux')
 window=pg.display.set_mode((960,540),pg.RESIZABLE)
 clock=pg.time.Clock()
 audio=pg.mixer.Channel(0) if pg.mixer.get_init() else None

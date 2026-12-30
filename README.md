@@ -1,12 +1,12 @@
-# Batman NES — Recompilation PC v0.2.12
+# Batman NES — Recompilation PC v0.2.13
 
 <a href="https://recomplauncher.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
 
 ## Jouer avec RecompLauncher
 
-Utilisez une archive contenant `recomplauncher.json` à sa racine. Les téléchargements historiques de la v0.2.12 ci-dessous sont autonomes et ne contiennent pas ce profil.
+La v0.2.13 inclut le profil RecompLauncher dans les paquets Windows et Linux. Le jeu reste utilisable sans lanceur ni compte.
 
-1. Dans les outils développeur de RecompLauncher, ajoutez le dossier extrait du nouveau paquet local.
+1. Si vous avez accès aux outils développeur, ajoutez le dossier extrait. Pour un ajout personnel, ouvrez Bibliothèque puis Importer vos recomps et choisissez le dossier du jeu. L’import du lanceur peut demander une connexion au catalogue.
 2. Dans Easy Setup, sélectionnez votre propre ROM japonaise de Batman au format iNES (`.nes`, 262 160 octets). La préparation des niveaux et des cinématiques se fait hors ligne.
 3. Choisissez le format d’écran, le filtre CRT, le son et le compteur FPS puis lancez le jeu. F6 affiche les FPS pendant la partie.
 
@@ -14,19 +14,21 @@ Utilisez une archive contenant `recomplauncher.json` à sa racine. Les télécha
 
 En dehors du lanceur, placez la ROM près de `Batman-NES.exe`, de `Batman-NES` ou de l’AppImage. L’AppImage autonome conserve ses données dans `$XDG_DATA_HOME/batman-nes` ou `~/.local/share/batman-nes`.
 
-## Téléchargements historiques
+## Téléchargements
 
-**[Télécharger pour Windows x64 · ZIP · 27,9 Mio](https://github.com/quarantaeric-eng/batman-nes-recomp/releases/download/v0.2.12/Batman-NES-v0.2.12-Windows-x64.zip)**
+**[Télécharger pour Windows x64 · ZIP · 27,9 Mio](https://github.com/quarantaeric-eng/batman-nes-recomp/releases/download/v0.2.13/Batman-NES-v0.2.13-Windows-x64.zip)**
 
-**[Télécharger pour Linux x64 · TAR.GZ · 37,5 Mio](https://github.com/quarantaeric-eng/batman-nes-recomp/releases/download/v0.2.12/Batman-NES-v0.2.12-Linux-x64.tar.gz)**
+**[Télécharger pour Linux x64 · AppImage](https://github.com/quarantaeric-eng/batman-nes-recomp/releases/download/v0.2.13/Batman-NES-v0.2.13-Linux-x86_64.AppImage)**
 
-[Notes de version et empreintes SHA-256](https://github.com/quarantaeric-eng/batman-nes-recomp/releases/tag/v0.2.12) · [Dernière version à partager](https://github.com/quarantaeric-eng/batman-nes-recomp/releases/latest)
+**[Télécharger pour Linux x64 · TAR.GZ · 37,5 Mio](https://github.com/quarantaeric-eng/batman-nes-recomp/releases/download/v0.2.13/Batman-NES-v0.2.13-Linux-x64.tar.gz)**
+
+[Notes de version et empreintes SHA-256](https://github.com/quarantaeric-eng/batman-nes-recomp/releases/tag/v0.2.13) · [Dernière version à partager](https://github.com/quarantaeric-eng/batman-nes-recomp/releases/latest)
 
 ## Jouer avec sa ROM
 
 1. Décompressez toute l’archive dans un dossier accessible en écriture. Gardez le sous-dossier `app` à côté du lanceur.
 2. Placez votre propre ROM japonaise `Batman (Japan).nes` dans le même dossier que le lanceur.
-3. Lancez `Batman-NES-v0.2.12.exe` sous Windows ou `./Batman-NES-v0.2.12` sous Linux.
+3. Lancez `Batman-NES.exe` sous Windows ou `./Batman-NES` sous Linux.
 
 Le moteur est précompilé. Au premier lancement, laissez la préparation des niveaux et des cinématiques se terminer. Elle se fait hors ligne, sans compilateur à installer. Conservez votre ROM et les données générées sur votre ordinateur.
 

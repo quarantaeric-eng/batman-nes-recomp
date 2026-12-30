@@ -8,7 +8,7 @@ assert hashlib.sha256(runtime.read_bytes()).hexdigest()=='617aa77314d57c8b8e4fae
 with tempfile.TemporaryDirectory() as work:
     app=Path(work)/'AppDir'
     app.mkdir()
-    with tarfile.open(out/'Batman-NES-v0.2.12-Linux-x64.tar.gz') as t:
+    with tarfile.open(out/'Batman-NES-v0.2.13-Linux-x64.tar.gz') as t:
         t.extractall(app,filter='data')
     assert (app/profile.name).read_bytes()==profile.read_bytes()
     (app/'AppRun').write_text("""#!/bin/sh

@@ -26,21 +26,23 @@ def importer(portable):
     return (b"import sys\nif '--prepare' in sys.argv or '--rl' in sys.argv:\n"
             b"    import rl_setup\n    sys.exit(0)\n"+portable)
 win = original('-Windows-x64.zip','ded9412d0779299341fc9575f0c5f568706901d5ac5a804727c4326c09eb616a')
-with zipfile.ZipFile(win) as z, zipfile.ZipFile(out/win.name,'w',8) as w:
+with zipfile.ZipFile(win) as z, zipfile.ZipFile(out/win.name.replace('0.2.12','0.2.13'),'w',8) as w:
     w.write(profile,profile.name)
     w.write(here/'rl_setup.py','app/rl_setup.py')
     for n in z.namelist():
-        if n==stem+'.exe':
+        if n=='LISEZMOI.txt':
+            w.writestr(n,z.read(n).replace(b'0.2.12',b'0.2.13'))
+        elif n==stem+'.exe':
             w.write(src/'win/Batman-NES.exe','Batman-NES.exe')
         elif n=='app/prepare.py':
             w.writestr(n,importer(z.read(n)))
         else:
             w.writestr(n,z.read(n))
-with zipfile.ZipFile(out/win.name) as z:
+with zipfile.ZipFile(out/win.name.replace('0.2.12','0.2.13')) as z:
     verify(z.namelist(),'Batman-NES.exe')
     assert z.testzip() is None
 linux = original('-Linux-x64.tar.gz','d541c1e8b9c1b9c5949acf2f1095a3ae663b43b3a1a1bb1e3ec9d96b44303507')
-with tarfile.open(linux) as z, tarfile.open(out/linux.name,'w:gz') as w:
+with tarfile.open(linux) as z, tarfile.open(out/linux.name.replace('0.2.12','0.2.13'),'w:gz') as w:
     w.add(profile,profile.name)
     w.add(here/'rl_setup.py','app/rl_setup.py')
     for m in z:
@@ -60,7 +62,7 @@ with tarfile.open(linux) as z, tarfile.open(out/linux.name,'w:gz') as w:
         if data is not None:
             m.size=len(data)
         w.addfile(m,io.BytesIO(data) if data is not None else None)
-with tarfile.open(out/linux.name) as z:
+with tarfile.open(out/linux.name.replace('0.2.12','0.2.13')) as z:
     verify(z.getnames(),'Batman-NES')
     assert z.getmember('Batman-NES').mode & 0o111
     assert z.extractfile(profile.name).read()==profile.read_bytes()
