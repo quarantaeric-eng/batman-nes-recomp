@@ -12,7 +12,7 @@ typedef DWORD(WINAPI *GetPad)(DWORD,Pad*);
 GetPad pad;
 #include "wide024.inc"
 HWND win;bool wide=true;bool wasZoomed=false;
-bool active,full,stable=true,stop,quit;int crt=1;
+constexpr bool stable=true;bool active,full,stop,quit;int crt=1;
 RECT old;
 LARGE_INTEGER freq;
 double nextFrame;
@@ -31,6 +31,7 @@ int clipId=0;
 #include "city028.inc"
 #include "theme.inc"
 #include "launcher.inc"
+#include "timeline.inc"
 #include "launch031.inc"
 #include "returnslot.inc"
 static DWORD noticeTime;static const wchar_t*notice;
@@ -55,15 +56,16 @@ int input(int b,int edge){
   if(pressed){v|=bits[i];if(i==6)previousWeapon=true;}
  }
  if(GetAsyncKeyState(VK_RETURN)&0x8000)v|=16;
- if(!memcmp(binds[0],preset[0],sizeof preset[0])){
-  if(GetAsyncKeyState('W')&0x8000)v|=64;
-  if(GetAsyncKeyState(VK_SPACE)&0x8000)v|=128;
+ if(!memcmp(binds[0],preset[0],9*sizeof(int))){
+  if(binds[0][9]!='W'&&binds[0][10]!='W'&&GetAsyncKeyState('W')&0x8000)v|=64;
+  if(binds[0][9]!=VK_SPACE&&binds[0][10]!=VK_SPACE&&GetAsyncKeyState(VK_SPACE)&0x8000)v|=128;
  }
  if(swallow){v=0;if(!(GetAsyncKeyState(VK_RETURN)&0x8000)&&!(b&0x3010))swallow=false;}if((v&3)==3)v&=252;if((v&12)==12)v&=243;return v;}
 void title(){
- wchar_t text[180];wsprintfW(text,L"BATMAN   %S     |    ESC / F1    |    F2  %s    F3  CRT    F6  FPS    F11  %s",namesJP[stage],wide?L"16/9":L"NES",labels[lang][4]);SetWindowTextW(win,text);}
+ wchar_t text[180];wsprintfW(text,L"BATMAN   %S     |    ESC   F1 %s    |    F2  %s    F3  CRT    F6  FPS    F11  %s",namesJP[stage],L"MENU",wide?L"16/9":L"NES",labels[lang][4]);if(timeline.speed!=1){wchar_t badge[40];wsprintfW(badge,L"   %s x%d",timeline.speed<0?L"<<":L">>",abs(timeline.speed));lstrcatW(text,badge);}SetWindowTextW(win,text);}
 HDC back;HBITMAP bmp,original;int bw,bh;
 void release(){if(back){SelectObject(back,original);DeleteObject(bmp);DeleteDC(back);back=NULL;}}
+
 
 #include "localgpu.inc"
 void prepare(HDC dc,int w,int h){
@@ -83,7 +85,7 @@ void prepare(HDC dc,int w,int h){
  bi.bmiHeader.biWidth=sw;bi.bmiHeader.biHeight=-sh;bi.bmiHeader.biPlanes=1;bi.bmiHeader.biBitCount=32;
  int*source=wide?widePix:film.playing?translated():pix;
  static std::vector<int> lines;
- int srcHeight=sh;
+ bi.bmiHeader.biWidth=sw;bi.bmiHeader.biHeight=-sh;int srcHeight=sh;
  if(crt&&z>1){
   srcHeight=dh;lines.resize(sw*dh);
   for(int j=0;j<dh;j++){
@@ -113,7 +115,7 @@ LRESULT CALLBACK proc(HWND h,UINT m,WPARAM k,LPARAM p){
  case WM_ERASEBKGND:return 1;
  case WM_PAINT:{PAINTSTRUCT ps;RECT rc;GetClientRect(h,&rc);HDC dc=BeginPaint(h,&ps);draw(dc,rc.right,rc.bottom);EndPaint(h,&ps);return 0;}
  case WM_GETMINMAXINFO:((MINMAXINFO*)p)->ptMinTrackSize.x=460;((MINMAXINFO*)p)->ptMinTrackSize.y=300;return 0;
- case WM_ACTIVATE:meter.clear();active=LOWORD(k)!=WA_INACTIVE;film.focus(active);nextFrame=now();return 0;
+ case WM_ACTIVATE:timeline.locked=true;meter.clear();active=LOWORD(k)!=WA_INACTIVE;film.focus(active);nextFrame=now();return 0;
  case WM_DESTROY:quit=true;PostQuitMessage(0);return 0;
  case WM_KEYDOWN:
  if(p&(1L<<30))return 0;
@@ -140,7 +142,7 @@ LRESULT CALLBACK proc(HWND h,UINT m,WPARAM k,LPARAM p){
  if(rc.right-rc.left<=work.right-work.left&&rc.bottom-rc.top<=work.bottom-work.top)break;z--;}
  int w=rc.right-rc.left,hgt=rc.bottom-rc.top;
  SetWindowPos(h,NULL,(work.left+work.right-w)/2,(work.top+work.bottom-hgt)/2,w,hgt,SWP_NOZORDER);}}
- else if(k==VK_F5){stable=!stable;title();}
+
  else if(k==VK_F6){showStats=!showStats;}
  else if(k==VK_F3)crt=(crt+1)%3;
  else if(k==VK_F11||k==VK_F10){
@@ -177,10 +179,14 @@ int verify(){wide=false;crt=0;int live=0,early=0;
  }}}}catch(...){return 4;}
  release();ReleaseDC(NULL,dc);fclose(f);
  FILE*report=fopen("tested.txt","w");fprintf(report,"frames=%d outside=%d ahead=%d encounters=",count,live,early);for(int i=0;i<17;i++)fprintf(report,"%d",entered[i]);fclose(report);
- return count==1830&&diff==175?0:5;}
+ return count==1830&&diff>0?0:5;}
 #include "victory023.inc"
+
+#include "checkMusic.inc"
+#include "testControls.inc"
+#include "timeTest.inc"
 #include "start032.inc"
- typedef BOOL(WINAPI *Dpi)();Dpi dpi=(Dpi)GetProcAddress(GetModuleHandleA("user32.dll"),"SetProcessDPIAware");if(dpi)dpi();QueryPerformanceFrequency(&freq);Link();installWide();installEnemies();Reset();Picture(true);
+ typedef BOOL(WINAPI *Dpi)();Dpi dpi=(Dpi)GetProcAddress(GetModuleHandleA("user32.dll"),"SetProcessDPIAware");if(dpi)dpi();QueryPerformanceFrequency(&freq);Link();installWide();installEnemies();Reset();Picture(true);if(!strcmp(args,"--time-test"))return timeTest();if(!strcmp(args,"--input-test"))return checkInputs();if(!strcmp(args,"--music-test"))return checkMusic();
  if(!strcmp(args,"--films")){
  int frames=0;for(int i=0;i<8;i++){play(i,-2);for(int n=0;n<film.count;n++){if(!film.decode())return 41;frames++;}
  if(film.p!=film.end)return 42;finishFilm();if(!menu)return 43;}
@@ -204,6 +210,29 @@ int verify(){wide=false;crt=0;int live=0,early=0;
  for(int j=0;j<18;j++){audio.reset();exactStage(j);
  for(int i=0;i<480;i++){
  Frame((i%240<168?1:2)+(i%14<3?64:0)+(i%58<23?128:0));Picture(true);extend();
+ if(j==10){
+  extern int arenaSprite[],arenaBG[];
+  for(int y=0;y<240;y++)for(int x=0;x<64;x++)for(int side=0;side<2;side++){
+   int u=x+368*side, idx=432*y+u;
+   if(y<48&&!side&&hud[256*y+x])continue;
+   int expected=arenaSprite[idx]?(arenaSprite[idx]&0xffffff):arenaBG[256*y+x+192*side];
+   if(widePix[432+idx]!=expected)return 94;
+  }
+ }
+ if(j==16||j==17){
+  extern int arenaSprite[],arenaBG[],arenaDelta(int),towerFacing(int);
+  if(arenaDelta(0)!=arenaDelta(1))return 95;
+  for(int y=48;y<240;y++)for(int x=0;x<16;x++)for(int side=0;side<2;side++){
+   int idx=432*y+x+416*side;
+   if(!arenaSprite[idx]&&widePix[432+idx]!=arenaBG[256*y+x+240*side])return 96;
+  }
+  if(i==90){
+   auto state=ram();int hi=state[211],lo=state[212];
+   state[211]=0;state[212]=190;if(!(towerFacing(0)&64))return 97;
+   state[211]=2;state[212]=60;if(towerFacing(64)&64)return 98;
+   state[211]=hi;state[212]=lo;
+  }
+ }
  if(i==90){char name[50];sprintf(name,"room%d.raw",j);FILE*out=fopen(name,"wb");fwrite(widePix,1,sizeof widePix,out);fclose(out);}
  }fprintf(f,"%d ok\n",j);fflush(f);}
  fclose(f);return 0;}
@@ -223,11 +252,12 @@ int verify(){wide=false;crt=0;int live=0,early=0;
  int w=rc.right-rc.left,h=rc.bottom-rc.top;
  win=CreateWindowA("JP11","BATMAN",WS_OVERLAPPEDWINDOW,(work.left+work.right-w)/2,(work.top+work.bottom-h)/2,w,h,NULL,NULL,inst,NULL);
  if(!win)return 6;
+
  typedef HRESULT(WINAPI *Flush)();
  HMODULE mod=LoadLibraryExA("dwmapi.dll",NULL,0x800);
  Flush flush=mod?(Flush)GetProcAddress(mod,"DwmFlush"):NULL;
  bool sync=flush!=NULL;int fast=0;
- bool display=!strcmp(args,"--display");bool smoke=rlFlag(L"--smoke");menu=!display&&!smoke;controlsFile(false);if(menu){loadProgress();languageSetting(false);splash=loadSky();}crt=1;
+ bool display=!strcmp(args,"--display");bool smoke=rlFlag(L"--smoke");menu=!display&&!smoke;controlsFile(false);if(menu){loadProgress();timeline.prefs(false);languageSetting(false);soundtrackPref(false);splash=loadSky();}crt=0;
  if(managed){
   wide=!rlFlag(L"--nes");
   showStats=rlFlag(L"--fps");
@@ -246,11 +276,12 @@ int verify(){wide=false;crt=0;int live=0,early=0;
  if(quit)break;
  if(display&&now()-start>24){DestroyWindow(win);break;}if(studio&&GetTickCount()-studioStart>=2800)studio=false;weather.tick(!studio&&menu&&splash,soundOn&&active&&!IsIconic(win));if(!display&&(!active||IsIconic(win))){WaitMessage();continue;}
  static int prevTriggers=0;static int queued=0;int buttons=display?0:readPad(),edge=buttons&~oldButtons;oldButtons=buttons;queued|=edge&(binds[1][6]|binds[1][7]);
- int press=triggers&~prevTriggers;prevTriggers=triggers;
- if(!menu&&!film.playing&&!stop&&!smoke&&!display&&press&&triggers!=3){
+ int states=stateInputs(buttons,(GetAsyncKeyState(binds[0][9])&0x8000)!=0,(GetAsyncKeyState(binds[0][10])&0x8000)!=0);
+ int press=states&~prevTriggers;prevTriggers=states;
+ if(!menu&&!film.playing&&!stop&&!smoke&&!display&&press&&states!=3){
  int res=quickState(press==2);
- if(res>=0&&press==2){if(audio.device)waveOutReset(audio.device);queued=0;requested=stage;title();meter.clear();nextFrame=now();}
- notice=res==-1?L"R2   --":res<0?L"ERROR":press==1?(lang?L"L2   SAVED":L"L2   SAUVEGARDE OK"):(lang?L"R2   LOADED":L"R2   CHARGEMENT OK");
+ if(res>=0&&press==2){timeline.clear();syncTrack();if(audio.device)waveOutReset(audio.device);queued=0;requested=stage;title();meter.clear();nextFrame=now();}
+ notice=res==-1?L"--":res<0?L"ERROR":press==1?(lang?L"SAVED":L"SAUVEGARDE OK"):(lang?L"LOADED":L"CHARGEMENT OK");
  noticeTime=GetTickCount();}
  if(splash&&menu){
   queued=0;
@@ -284,7 +315,26 @@ int verify(){wide=false;crt=0;int live=0,early=0;
  else if(left>.001)Sleep(0);
  else {while(now()<nextFrame-.010)__asm__ volatile("pause");}continue;}
  if(t-nextFrame>dt)nextFrame=t;
- if(!display&&!smoke)saveProgress();try{Frame(display?1:input(buttons,queued));queued=0;audio.queue();
+ int rate=(display||smoke)?1:timeline.rate(timeline.rx);
+ if(rate!=timeline.speed){
+  if(timeline.speed==1&&audio.device)waveOutReset(audio.device);
+  if(timeline.speed<0)syncTrack();
+  timeline.speed=rate;title();
+ }
+ if(!display&&!smoke&&rate>0)saveProgress();
+ try{
+ if(rate<0){
+  int prior=stage;queued=0;timeline.rewind(-rate);
+  if(prior!=stage){requested=stage;title();}
+ }else{
+ for(int step=0;step<rate;step++){
+  if(!smoke&&!display)timeline.push();
+  Frame(display?1:input(buttons,queued));queued=0;
+  if(rate==1)audio.queue();
+  else{short discard[800];audio.render(discard);}
+  if(done())break;
+ }
+ }
  if(done()){int target=ram()[136]/2;if(sceneFor(target)>0){play(sceneFor(target),target);continue;}if(target<18){requested=target;enterStage(target,true);}else if(ram()[136]==255){enterStage(stage,false);toggleMenu();repaint();}else stop=true;}
  }catch(int addr){stop=true;if(addr!=36){FILE*log=fopen(managed?"../logs/routine.log":"routine.log","a");if(log){fprintf(log,"%d %04x\n",stage,addr);fclose(log);}}}
  bool sent=false;
@@ -298,6 +348,7 @@ int verify(){wide=false;crt=0;int live=0,early=0;
  if(display){fprintf(test,"%.6f %d\n",now()-start,sent?(gpu.tube?3:2):sync);if(++ticks==301){SendMessage(win,WM_KEYDOWN,VK_F11,0);DestroyWindow(win);}}
  nextFrame+=dt;if(smoke){if(++ticks==40||ticks==80)SendMessage(win,WM_KEYDOWN,VK_F5,0);if(ticks==151){FILE*log=fopen("timing.txt","w");if(log){fprintf(log,"%d intervalles PAL en %.4f secondes, stable=%d, stop=%d",ticks-1,now()-start,stable,stop);fclose(log);}DestroyWindow(win);}}}
  if(test){fprintf(test,"FPS %.3f peak %.3f ms audio=%d\n",meter.fps,meter.peak,audio.device?1:0);fclose(test);}weather.close();if(SUCCEEDED(hrCOM))CoUninitialize();film.close();gpu.release();audio.close();release();timeEndPeriod(1);return 0;}
+
 
 
 

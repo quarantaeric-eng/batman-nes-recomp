@@ -36,6 +36,7 @@ bool unlimited=false,invincible=false;
 extern bool wide;
 bool previousWide=false;bool pendingShot[64],shownShot[64];
 #include "boss.inc"
+#include "unlimitedSprites.inc"
 void Write(int a,int v){
  if(invincible&&a==183&&(v&255)<r[183]&&r[183]<=8)return;
 
@@ -50,7 +51,7 @@ void Write(int a,int v){
  if(ctl==9||ctl==10)banks[ctl-3]=v;
  break;
  case 16406:joy=key;break;
- case 16404:memcpy(shownShot,pendingShot,sizeof shownShot);memset(pendingShot,0,sizeof pendingShot);memcpy(shownDX,pendingDX,sizeof shownDX);memset(pendingDX,0,sizeof pendingDX);memcpy(shown,staged,sizeof shown);for(int i=0;i<10;i++)if(shown[i].w&&shown[i].id<17)entered[shown[i].id]=true;memset(staged,0,sizeof staged);memcpy(oam,r+v*256,256);break;
+ case 16404:swapExtra();memcpy(shownShot,pendingShot,sizeof shownShot);memset(pendingShot,0,sizeof pendingShot);memcpy(shownDX,pendingDX,sizeof shownDX);memset(pendingDX,0,sizeof pendingDX);memcpy(shown,staged,sizeof shown);for(int i=0;i<10;i++)if(shown[i].w&&shown[i].id<17)entered[shown[i].id]=true;memset(staged,0,sizeof staged);memcpy(oam,r+v*256,256);break;
  case 8192:control=v;break;
  case 8197:if(!latch)scroll=v;else scrollY=v;latch=!latch;break;
  case 8198:vaddr=latch?(vaddr&65280)+v:(v&63)*256;latch=!latch;break;
@@ -71,7 +72,25 @@ void Write(int a,int v){
  int ROR(int a){int t=(a>>1)+(C?128:0);C=(a&1)!=0;return NZ(t);}
  int Flags(){return 32+(N?128:0)+(V?64:0)+(I?4:0)+(Z?2:0)+(C?1:0);}
  void Restore(int v){N=v>=128;V=(v&64)!=0;I=(v&4)!=0;Z=(v&2)!=0;C=(v&1)!=0;}
- void Frame(int buttons){
+ bool europeanMusic=false;
+static bool changeTrack=false;
+int stageTrack(int level){
+ if(level<0||level>=18)return -1;
+ int id=prog[0x1e0e1+level];
+ if(europeanMusic&&(level<=1||(level>=3&&level<=5)))id^=32;
+ return id;
+}
+void syncTrack(){
+ int song=stageTrack(stage);
+ // Only replace the looping stage music. Do not disturb boss fanfares or other cues.
+ changeTrack=false;
+ if(gameOverScreen||song<0||song==33||!r[1820])return;
+ int current=r[1820];
+ int activeSong=current>=175&&current<=177?34:current>=157&&current<=159?2:
+                current>=152&&current<=154?1:current>=165&&current<=167?32:-1;
+ if(activeSong>=0&&song!=activeSong)changeTrack=true;
+}
+void Frame(int buttons){
  if(arenaRoom()&&!wide){int x=short(r[211]*256+r[212]-arenaBase());if(x<16||x>235){r[211]=arenaBase()>>8;r[212]=x<16?16:235;}}
  key=buttons;Push(196);Push(130);Push(Flags());I=true;
  int p=0xecb8;
@@ -80,6 +99,15 @@ void Write(int a,int v){
  if(p==0xc482&&(r[240]&128)!=0){A=NZ(r[240]);if(r[182]!=0){r[200]=0;banks[2]=r[201];banks[3]=r[202];}return;}
 
  if(p<32768||p>65535||!blocks[Id(p)])throw p;
+ if(p==0x8003&&Id(p)==3&&(A==2||A==34)){
+    int song=stageTrack(stage);
+    if(song==2||song==34){A=song;changeTrack=false;}
+ }
+ if(changeTrack&&p==0x8000&&Id(p)==0){
+    changeTrack=false;
+    // The existing sound driver starts the track, then returns to its regular tick.
+    Push(0x7f);Push(0xff);A=stageTrack(stage);p=0x8003;
+ }
  p=blocks[Id(p)]();if(r[136]!=stage*2)return;
  }throw p;}
 int PopWord(){int lo=Pop();return lo+256*Pop();}
@@ -18088,6 +18116,13 @@ Y=NZ(Y -1); // BC53 DEY
 return 48212;
 }
 int B13_BC54(){
+ // Keep the 2-3 runners alive until their last column exits the expanded view.
+ // Continue through BC5A for vertical clipping, exactly as on the inner screen.
+ if(wide&&stage==5&&X>=0&&X<7&&Y){
+  int cam=r[218]*256+r[219],left=cam<88?0:cam>1704?1616:cam-88;
+  int sx=short(r[1408+X]*256+r[1424+X]-left);
+  if(sx>=-16&&sx<448)Y=0;
+ }
 Write(34,Y); // BC54 STY
 A=NZ(Y); // BC56 TYA
 return Z?48218:48217; // BC57 BEQ
@@ -19540,7 +19575,7 @@ Write(237,A); // CAE9 STA
 A=NZ(Read(236)); // CAEB LDA
 A=NZ(A|129); // CAED ORA
 Write(236,A); // CAEF STA
-return 51800; // CAF1 JMP
+captureConflict(X);return 51800; // CAF1 JMP
 }
 int B14_CAF4(){
 Write(196,A); // CAF4 STA
@@ -19555,7 +19590,7 @@ Write(238,A); // CAFD STA
 A=NZ(Read(236)); // CAFF LDA
 A=NZ(A|130); // CB01 ORA
 Write(236,A); // CB03 STA
-return 51800; // CB05 JMP
+captureConflict(X);return 51800; // CB05 JMP
 }
 int B14_CB08(){
 Write(197,A); // CB08 STA
@@ -19699,7 +19734,7 @@ X=NZ(X +1); // CBB4 INX
 X=NZ(X +1); // CBB5 INX
 X=NZ(X +1); // CBB6 INX
 Write(228,NZ(Read(228) -1)); // CBB7 DEC
-return Z?52189:52155; // CBB9 BEQ
+if(Z)captureRest();return Z?52189:52155; // CBB9 BEQ
 }
 int B14_CBBB(){
 Y=NZ(Y +1); // CBBB INY
@@ -19809,7 +19844,7 @@ X=NZ(X -1); // CC2E DEX
 X=NZ(X -1); // CC2F DEX
 X=NZ(X -1); // CC30 DEX
 Write(228,NZ(Read(228) -1)); // CC31 DEC
-return Z?52311:52277; // CC33 BEQ
+if(Z)captureRest();return Z?52311:52277; // CC33 BEQ
 }
 int B14_CC35(){
 Y=NZ(Y +1); // CC35 INY
@@ -20985,7 +21020,7 @@ int B15_E38F(){
 A=NZ(Read(32)); // E38F LDA
 A=NZ(A&128); // E391 AND
 A=LSR(A); // E393 LSR
-Write(1360,A); // E394 STA
+if(wide&&stage>=16&&X==0)A=NZ(towerFacing(A));Write(1360,A); // E394 STA
 A=NZ(Read(114)); // E397 LDA
 A=LSR(A); // E399 LSR
 return !C?58277:58268; // E39A BCC
@@ -21171,7 +21206,7 @@ int B15_E474(){
 A=NZ(Read(32)); // E474 LDA
 A=NZ(A&128); // E476 AND
 A=LSR(A); // E478 LSR
-Write(1360,A); // E479 STA
+if(wide&&stage>=16&&X==0)A=NZ(towerFacing(A));Write(1360,A); // E479 STA
 A=NZ(Read(26)); // E47C LDA
 A=NZ(A&248); // E47E AND
 A=NZ(A|4); // E480 ORA
@@ -21850,7 +21885,7 @@ Write(38,A); // E7D9 STA
 A=NZ(Read(1360+X)); // E7DB LDA
 A=NZ(A&3); // E7DE AND
 A=NZ(A|Read(38)); // E7E0 ORA
-Write(1360+X,A); // E7E2 STA
+if(wide&&stage>=16&&X==0)A=NZ(towerFacing(A));Write(1360+X,A); // E7E2 STA
 Push(231);Push(231);return 48237; // E7E5 JSR
 }
 int B15_E7E8(){
@@ -21909,7 +21944,7 @@ int B15_E83D(){
 A=NZ(Read(32)); // E83D LDA
 A=NZ(A&128); // E83F AND
 A=LSR(A); // E841 LSR
-Write(1360+X,A); // E842 STA
+if(wide&&stage>=16&&X==0)A=NZ(towerFacing(A));Write(1360+X,A); // E842 STA
 return 59488; // E845 JMP
 }
 int B15_E848(){
@@ -21934,7 +21969,7 @@ A=NZ(Read(1520+X)); // E862 LDA
 A=ASL(A); // E865 ASL
 return !N?59605:59496; // E866 BPL
 }
-int B15_E868(){
+int B15_E868(){if(wide&&stage==17)r[1360]=towerFacing(r[1360]);
 A=NZ(Read(1520+X)); // E868 LDA
 A=NZ(A&191); // E86B AND
 Write(1520+X,A); // E86D STA
@@ -22152,7 +22187,7 @@ Write(36,A); // E9B0 STA
 A=NZ(Read(1360+X)); // E9B2 LDA
 A=NZ(A&3); // E9B5 AND
 A=NZ(A|Read(36)); // E9B7 ORA
-Write(1360+X,A); // E9B9 STA
+if(wide&&stage>=16&&X==0)A=NZ(towerFacing(A));Write(1360+X,A); // E9B9 STA
 A=NZ(Read(1520+X)); // E9BC LDA
 A=ASL(A); // E9BF ASL
 return !N?59845:59842; // E9C0 BPL
@@ -27062,7 +27097,21 @@ static int Sample(u8* tiles,int tile,int u,int v){
  int off=(tile<<4)+v;return ((tiles[off]>>(7-u))&1)+2*((tiles[off+8]>>(7-u))&1);}
  int Col(int i){return colors[pal[i]&63];}
 int hud[256*48],under[256*48];
-void Picture(bool extraSprites){
+extern int mapCode(int,int,const unsigned char*);
+static int topCodes[3][33];
+static void prepareTop(){
+ int camera=scroll+256*(control&1);
+ camera+=((r[218]*256+r[219]-camera+256)>>9)*512;
+ int top=r[216]*240+r[217];
+ top+=((scrollY-top%240+360)%240)-120;
+ memset(topCodes,255,sizeof topCodes);
+ if(gameOverScreen||camera<0||camera>1792||top<0||top>1680||r[232]>28||r[177]<128)return;
+ for(int row=0;row<3;row++)for(int col=0;col<33;col++){
+  int wx=(camera&~7)+col*8,wy=(top&~7)+row*8;
+  if(wx<2048&&wy<1920)topCodes[row][col]=mapCode(wx,wy,r);
+ }
+}
+int spriteRef[61440];void Picture(bool extraSprites){prepareTop();memset(spriteRef,0,sizeof spriteRef);
  memset(hud,0,sizeof hud);if(arenaRoom()&&wide)memset(arenaSprite,0,sizeof arenaSprite);
  for(int y=0;y<240;y++){
  int v=(y+scrollY)%240;
@@ -27073,11 +27122,17 @@ void Picture(bool extraSprites){
  int bank=banks[(tile>>7)]&126;
  int color=Sample(chr,bank*64+(tile&127),u&7,v&7);
  int attr=nt[page+960+(ty/4)*8+tx/4]>>((ty&2)*2+(tx&2))&3;
+ // A vertical scroll can expose a tile before the 16x16 attribute update.
+ if(y<16){
+  int code=topCodes[(y+(scrollY&7))>>3][(x+(scroll&7))>>3];
+  if(code>=0&&(code&255)==tile)attr=code>>8;
+ }
  int p=y*256+x;solid[p]=color!=0;
  pix[p]=color==0?Col(0):Col(attr*4+color);
  }}
- if(arenaRoom()&&wide)memcpy(arenaBG,pix,sizeof arenaBG);int count[240]={},cut[240]={};
- for(int i=0;i<256;i+=4)for(int y=oam[i]+1;y<240&&y<=oam[i]+8;y++)if(++count[y]<=8)cut[y]=i;
+ if(arenaRoom()&&wide)memcpy(arenaBG,pix,sizeof arenaBG);if(extraSprites&&!gameOverScreen)drawExtra(pix,spriteRef,256,0,solid);
+ int count[240]={},cut[240]={};
+ if(!extraSprites)for(int i=0;i<256;i+=4)for(int y=oam[i]+1;y<240&&y<=oam[i]+8;y++)if(++count[y]<=8)cut[y]=i;
  for(int i=252;i>=0;i-=4){
  int y=oam[i]+1,x=oam[i+3],tile=oam[i+1],flags=oam[i+2];
  if(y>=240)continue;
@@ -27105,14 +27160,14 @@ void Picture(bool extraSprites){
  if(!hud[p])under[p]=pix[p];
  hud[p]=Col(16+(flags&3)*4+c);
  }
- pix[p]=Col(16+(flags&3)*4+c);
+ spriteRef[p]=(y<40&&tile>=64&&tile<128&&x<128)?-1:((index+1)*65536+flags*256+j*8+k);pix[p]=Col(16+(flags&3)*4+c);
  }}
 }
 bool done(){return r[136]!=stage*2;}
 u8* ram(){return r;}
 
 unsigned char* palData(){return pal;}unsigned char* bankData(){return banks;}unsigned char* tileData(){return chr;}
-void resetActors(){prevLeft=-1;pendingSpawn=0;clearDX();memset(pendingShot,0,sizeof pendingShot);memset(shownShot,0,sizeof shownShot);memset(entered,0,sizeof entered);memset(staged,0,sizeof staged);memset(shown,0,sizeof shown);}
+void resetActors(){clearExtra();prevLeft=-1;pendingSpawn=0;clearDX();memset(pendingShot,0,sizeof pendingShot);memset(shownShot,0,sizeof shownShot);memset(entered,0,sizeof entered);memset(staged,0,sizeof staged);memset(shown,0,sizeof shown);}
 
 void loadStage(int j,bool carry){
  int keep[]={183,184,187,188,190,166},saved[6];
@@ -27123,6 +27178,7 @@ void loadStage(int j,bool carry){
  A=b[0];X=b[1];Y=b[2];S=b[3];Restore(b[4]);ctl=b[5];control=r[255];scroll=r[253];scrollY=r[252];previousWeapon=false;
  for(int i=0;i<16;i++)soundWrite(i,b[i+6]);
  if(carry){for(int i=0;i<6;i++)r[keep[i]]=saved[i];if((j==3||j==7||j==11||j==15||j==17)&&saved[0])r[183]=saved[0]>4?8:saved[0]+4; if(saved[0]==0)r[183]=8;}
- else if(j){r[183]=8;r[184]=0;r[187]=r[188]=0;}
+ else if(j){r[183]=8;r[184]=0;r[187]=r[188]=0;}syncTrack();
 }
 void exactStage(int j){loadStage(j,false);memcpy(&mem,_binary_initial_bin_start+sizeof(Data)+j*4414,4392);}
+

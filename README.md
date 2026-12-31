@@ -1,10 +1,10 @@
-# Batman NES — Recompilation PC v0.2.13
+# Batman NES — Recompilation PC v0.2.14
 
 <a href="https://recomplauncher.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
 
 ## Jouer avec RecompLauncher
 
-La v0.2.13 inclut le profil RecompLauncher dans les paquets Windows et Linux. Le jeu reste utilisable sans lanceur ni compte.
+La v0.2.14 inclut le profil RecompLauncher dans les paquets Windows et Linux. Le jeu reste utilisable sans lanceur ni compte.
 
 1. Si vous avez accès aux outils développeur, ajoutez le dossier extrait. Pour un ajout personnel, ouvrez Bibliothèque puis Importer vos recomps et choisissez le dossier du jeu. L’import du lanceur peut demander une connexion au catalogue.
 2. Dans Easy Setup, sélectionnez votre propre ROM japonaise de Batman au format iNES (`.nes`, 262 160 octets). La préparation des niveaux et des cinématiques se fait hors ligne.
@@ -14,15 +14,22 @@ La v0.2.13 inclut le profil RecompLauncher dans les paquets Windows et Linux. Le
 
 En dehors du lanceur, placez la ROM près de `Batman-NES.exe`, de `Batman-NES` ou de l’AppImage. L’AppImage autonome conserve ses données dans `$XDG_DATA_HOME/batman-nes` ou `~/.local/share/batman-nes`.
 
+## Nouveautés de la v0.2.14
+
+- Décors 16/9 revus dans les salles des boss du 3-4, du 4-4 et de la tour.
+- Correction du poing au 5-2 et du sens de tir du Joker au 5-3.
+- Ajustements des palettes en haut de l’écran et de l’affichage des ennemis.
+- Sous Windows, le stick droit permet de remonter jusqu’à 30 secondes ou d’accélérer de ×2 à ×8. Ces fonctions se désactivent dans les options.
+
 ## Téléchargements
 
-**[Télécharger pour Windows x64 · ZIP · 27,9 Mio](https://github.com/quarantaeric-eng/batman-nes-recomp/releases/download/v0.2.13/Batman-NES-v0.2.13-Windows-x64.zip)**
+**[Télécharger pour Windows x64 · ZIP · 27,9 Mio](https://github.com/quarantaeric-eng/batman-nes-recomp/releases/download/v0.2.14/Batman-NES-v0.2.14-Windows-x64.zip)**
 
-**[Télécharger pour Linux x64 · AppImage](https://github.com/quarantaeric-eng/batman-nes-recomp/releases/download/v0.2.13/Batman-NES-v0.2.13-Linux-x86_64.AppImage)**
+**[Télécharger pour Linux x64 · AppImage](https://github.com/quarantaeric-eng/batman-nes-recomp/releases/download/v0.2.14/Batman-NES-v0.2.14-Linux-x86_64.AppImage)**
 
-**[Télécharger pour Linux x64 · TAR.GZ · 37,5 Mio](https://github.com/quarantaeric-eng/batman-nes-recomp/releases/download/v0.2.13/Batman-NES-v0.2.13-Linux-x64.tar.gz)**
+**[Télécharger pour Linux x64 · TAR.GZ · 37,5 Mio](https://github.com/quarantaeric-eng/batman-nes-recomp/releases/download/v0.2.14/Batman-NES-v0.2.14-Linux-x64.tar.gz)**
 
-[Notes de version et empreintes SHA-256](https://github.com/quarantaeric-eng/batman-nes-recomp/releases/tag/v0.2.13) · [Dernière version à partager](https://github.com/quarantaeric-eng/batman-nes-recomp/releases/latest)
+[Notes de version et empreintes SHA-256](https://github.com/quarantaeric-eng/batman-nes-recomp/releases/tag/v0.2.14) · [Dernière version à partager](https://github.com/quarantaeric-eng/batman-nes-recomp/releases/latest)
 
 ## Jouer avec sa ROM
 

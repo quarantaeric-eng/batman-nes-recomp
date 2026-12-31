@@ -34,5 +34,12 @@ FIELD(unlimited)
 FIELD(invincible)
 FIELD(infiniteAmmo)
 
- if(load)memcpy(&mem,ptr,4392);else memcpy(ptr,&mem,4392);ptr+=4392;
+ if(load)clearExtra();if(load)memcpy(&mem,ptr,4392);else memcpy(ptr,&mem,4392);ptr+=4392;
+}
+void timeTransfer(unsigned char*&ptr,bool load){
+ static_assert(sizeof(staged)+sizeof(shown)+sizeof(nextExtra)+sizeof(visibleExtra)+4392+2048<24576,"timeline entry too small");
+ coreTransfer(ptr,load);
+ #define EXTRA(v) if(load)memcpy(&(v),ptr,sizeof(v));else memcpy(ptr,&(v),sizeof(v));ptr+=sizeof(v);
+ EXTRA(pendingSpawn) EXTRA(prevLeft) EXTRA(nextExtra) EXTRA(visibleExtra) EXTRA(changeTrack)
+ #undef EXTRA
 }

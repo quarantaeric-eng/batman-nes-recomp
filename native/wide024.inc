@@ -20,7 +20,7 @@ int mapCode(int x,int y,const unsigned char*m){
  int attr=(prg[q]>>((ty&2)*2+(tx&2)))&3;
  return prg[a]+256*attr;
 }
-int widePix[432*243];
+extern int spriteRef[];int wideRef[432*243],worldLeft;int widePix[432*243];
 #include "active.inc"
 #include "cityHall.inc"
 extern bool gameOverScreen;
@@ -35,7 +35,7 @@ int extend(){
  cam+=((aim-cam+256)>>9)*512;
  if(cam<0)cam=0;if(cam>1792)cam=1792;
  int left=cam-88;if(left<0)left=0;if(left>1616)left=1616;
- int offset=cam-left;
+ int offset=cam-left; worldLeft=left; if(stage==0)memset(wideRef,0,sizeof wideRef);
  int worldY=m[216]*240+m[217];worldY+=((scrollY-(worldY%240)+360)%240)-120;
  if(worldY<0)worldY=0;
  bool arena=(m[137]&128)!=0;
@@ -43,7 +43,7 @@ int extend(){
  for(int y=0;y<240;y++){
  int v=(y+scrollY)%240;
  int*row=widePix+(y+1)*432;
- memcpy(row+offset,pix+256*y,1024);
+ if(stage==0)memcpy(wideRef+432*(y+1)+offset,spriteRef+256*y,1024); memcpy(row+offset,pix+256*y,1024);
  for(int x=0;x<432;){
  if(x==offset){x+=256;continue;}
  int u=left+x;
@@ -58,9 +58,10 @@ int extend(){
   if(arena){
   extern int arenaBG[],arenaColumn(int);
   for(int y=0;y<240;y++)for(int x=0;x<432;x++)
-   widePix[432*(1+y)+x]=arenaBG[256*y+(stage==2?cityHallColumn(x,y):arenaColumn(x-88))];
- }else for(int i=0;i<48*256;i++)if(hud[i])widePix[432*(1+i/256)+offset+i%256]=under[i];
- for(int i=0;i<48*256;i++)if(hud[i])widePix[432*(1+i/256)+i%256]=hud[i];
+   widePix[432*(1+y)+x]=arenaBG[256*y+(stage==2?cityHallColumn(x,y):stage==10?factoryColumn(x,y):stage==14?machineColumn(x,y):stage>=16?towerColumn(x,y):arenaColumn(x-88))];
+ }else for(int i=0;i<48*256;i++)if(hud[i])widePix[432*(1+i/256)+offset+i%256]=under[i],wideRef[432*(1+i/256)+offset+i%256]=0;
+ for(int i=0;i<48*256;i++)if(hud[i])widePix[432*(1+i/256)+i%256]=hud[i],wideRef[432*(1+i/256)+i%256]=-1;
+ if(!arena){extern void drawExtra(int*,int*,int,int,bool*);drawExtra(widePix+432,wideRef+432,432,offset,nullptr);}
  actorsWide(cam,offset);
  if(arena){
   extern int arenaSprite[];
@@ -68,6 +69,7 @@ int extend(){
  }
  return offset;
 }
+
 
 
 

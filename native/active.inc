@@ -29,7 +29,7 @@ void actorsWide(int cam,int offset){
  int u=tx+x,px=offset+u;if(px<0||px>=432||(u>=8&&u<256))continue;
  int bit=(flags&64)?x:7-x;
  int c=((tiles[pos]>>bit)&1)+2*((tiles[pos+8]>>bit)&1);
- if(c){widePix[432*(1+v)+px]=colors[palette[16+4*(flags&3)+c]&63];drawn++;}
+ if(c){if(stage==0)wideRef[432*(1+v)+px]=(page*64+(tile&63)+1)*65536+flags*256+y*8+x;widePix[432*(1+v)+px]=colors[palette[16+4*(flags&3)+c]&63];drawn++;}
  }}}
  if(drawn){if(waiting)preCount++;else outsideCount++;}
  }}
