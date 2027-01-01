@@ -8,7 +8,7 @@ assert hashlib.sha256(runtime.read_bytes()).hexdigest()=='617aa77314d57c8b8e4fae
 with tempfile.TemporaryDirectory() as work:
     app=Path(work)/'AppDir'
     app.mkdir()
-    with tarfile.open(out/'Batman-NES-v0.2.15-Linux-x64.tar.gz') as t:
+    with tarfile.open(out/'Batman-NES-v0.2.16-Linux-x64.tar.gz') as t:
         t.extractall(app,filter='data')
     assert (app/profile.name).read_bytes()==profile.read_bytes()
     (app/'AppRun').write_text("""#!/bin/sh
@@ -26,13 +26,15 @@ else
 fi
 export RECOMPLAUNCHER_DATA
 if [ ! -f "$RECOMPLAUNCHER_DATA/runtime/build/game.nes" ]; then
+  found=no
   for rom in "$source"/*.[nN][eE][sS]; do
     [ -f "$rom" ] || continue
+    found=yes
     if "$dir/Batman-NES" --prepare --game="$rom"; then
       exec "$dir/Batman-NES" --rl "$@"
     fi
   done
-  echo 'Place Batman (Japan).nes next to the AppImage.' >&2
+  if [ "$found" = no ]; then echo 'Batman NES v0.2.16: No .nes file found next to the AppImage.' >&2; fi
   exit 1
 fi
 "$dir/Batman-NES" --prepare

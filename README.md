@@ -1,10 +1,10 @@
-# Batman NES — Recompilation PC v0.2.15
+# Batman NES — Recompilation PC v0.2.16
 
 <a href="https://recomplauncher.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
 
 ## Jouer avec RecompLauncher
 
-La v0.2.15 inclut le profil RecompLauncher dans les paquets Windows et Linux. Le jeu reste utilisable sans lanceur ni compte.
+La v0.2.16 inclut le profil RecompLauncher dans les paquets Windows et Linux. Le jeu reste utilisable sans lanceur ni compte.
 
 1. Si vous avez accès aux outils développeur, ajoutez le dossier extrait. Pour un ajout personnel, ouvrez Bibliothèque puis Importer vos recomps et choisissez le dossier du jeu. L’import du lanceur peut demander une connexion au catalogue.
 2. Dans Easy Setup, sélectionnez votre propre ROM japonaise de Batman au format iNES (`.nes`, 262 160 octets). La préparation des niveaux et des cinématiques se fait hors ligne.
@@ -13,6 +13,12 @@ La v0.2.15 inclut le profil RecompLauncher dans les paquets Windows et Linux. Le
 **Changement pour les installations gérées** — Les sauvegardes `progress.sav` et `quick.sav` vont dans `recompdata`. Les fichiers de la partie autonome restent à leur emplacement habituel. Le dossier `recompdata/runtime/build` conserve une copie privée de la ROM pour reconstruire les données après une mise à jour. Ne partagez pas ce dossier. Pour une musique personnelle, placez `intro.mp3` dans `recompdata/Music`. Les journaux d’import sont dans `recompdata/logs`.
 
 En dehors du lanceur, placez la ROM près de `Batman-NES.exe`, de `Batman-NES` ou de l’AppImage. L’AppImage autonome conserve ses données dans `$XDG_DATA_HOME/batman-nes` ou `~/.local/share/batman-nes`.
+
+## Nouveautés de la v0.2.16
+
+Le lanceur Windows affiche la bonne version et distingue les fichiers manquants, les erreurs de lecture, la taille et le contenu de la ROM, ainsi que les échecs de préparation des niveaux et des cinématiques. Les messages sont en français ou en anglais selon la langue de Windows.
+
+Extrayez toute l’archive. Placez votre ROM japonaise décompressée au format iNES (262 160 octets) à côté du programme. Le nom du fichier est libre avec l’extension `.nes`. Si l’importation échoue, consultez le chemin du journal indiqué dans le message.
 
 ## Correction de la v0.2.15
 
@@ -27,13 +33,13 @@ Au niveau 2-4 en 16/9, le tapis supérieur retrouve sa longueur NES. Le saut ver
 
 ## Téléchargements
 
-**[Télécharger pour Windows x64 · ZIP · 27,9 Mio](https://github.com/quarantaeric-eng/batman-nes-recomp/releases/download/v0.2.15/Batman-NES-v0.2.15-Windows-x64.zip)**
+**[Télécharger pour Windows x64 · ZIP · 27,9 Mio](https://github.com/quarantaeric-eng/batman-nes-recomp/releases/download/v0.2.16/Batman-NES-v0.2.16-Windows-x64.zip)**
 
-**[Télécharger pour Linux x64 · AppImage](https://github.com/quarantaeric-eng/batman-nes-recomp/releases/download/v0.2.15/Batman-NES-v0.2.15-Linux-x86_64.AppImage)**
+**[Télécharger pour Linux x64 · AppImage](https://github.com/quarantaeric-eng/batman-nes-recomp/releases/download/v0.2.16/Batman-NES-v0.2.16-Linux-x86_64.AppImage)**
 
-**[Télécharger pour Linux x64 · TAR.GZ · 37,5 Mio](https://github.com/quarantaeric-eng/batman-nes-recomp/releases/download/v0.2.15/Batman-NES-v0.2.15-Linux-x64.tar.gz)**
+**[Télécharger pour Linux x64 · TAR.GZ · 37,5 Mio](https://github.com/quarantaeric-eng/batman-nes-recomp/releases/download/v0.2.16/Batman-NES-v0.2.16-Linux-x64.tar.gz)**
 
-[Notes de version et empreintes SHA-256](https://github.com/quarantaeric-eng/batman-nes-recomp/releases/tag/v0.2.15) · [Dernière version à partager](https://github.com/quarantaeric-eng/batman-nes-recomp/releases/latest)
+[Notes de version et empreintes SHA-256](https://github.com/quarantaeric-eng/batman-nes-recomp/releases/tag/v0.2.16) · [Dernière version à partager](https://github.com/quarantaeric-eng/batman-nes-recomp/releases/latest)
 
 ## Jouer avec sa ROM
 

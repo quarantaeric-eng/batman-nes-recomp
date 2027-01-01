@@ -55,7 +55,13 @@ def prepare():
     kept = build_dir/'game.nes'
     source = Path(args.game) if args.game else kept
     if not valid(source):
-        print('wrong-input game Choose Batman (Japan) in iNES format (.nes, 262160 bytes).',flush=True)
+        if not source.is_file():
+            reason = 'ROM missing or inaccessible.'
+        elif source.stat().st_size != 262160:
+            reason = f'Wrong ROM size: {source.stat().st_size} bytes.'
+        else:
+            reason = 'Incorrect ROM contents.'
+        print('wrong-input game '+reason+' Choose Batman (Japan) in iNES format (.nes, 262160 bytes).',flush=True)
         sys.exit(1)
     if source != kept:
         tmp = build_dir/'game.tmp'
