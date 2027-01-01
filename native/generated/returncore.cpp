@@ -18116,6 +18116,11 @@ Y=NZ(Y -1); // BC53 DEY
 return 48212;
 }
 int B13_BC54(){
+ // Keep lower turret shots active while their sprite intersects the left wing.
+ if(wide&&stage==6&&X>=7&&X<=9&&r[1344+X]==8&&Y){
+  int sx=short(r[1408+X]*256+r[1424+X]);
+  if(sx<0&&sx>=-96)Y=0;
+ }
  // Keep the 2-3 runners alive until their last column exits the expanded view.
  // Continue through BC5A for vertical clipping, exactly as on the inner screen.
  if(wide&&stage==5&&X>=0&&X<7&&Y){
@@ -19480,6 +19485,13 @@ A=NZ(Read(198)); // CA69 LDA
 X=NZ(Read(199)); // CA6B LDX
 return 50240; // CA6D JMP
 }
+// Temporarily place off-page tiles inside the 8-bit OAM range.
+ // The per-tile display offset restores their real X without changing physics.
+static int turretBias(int slot){
+ if(!wide||stage!=6||slot<7||slot>9||r[1344+slot]!=8)return 0;
+ int x=short(r[1280+slot]*256+r[1296+slot]);
+ return x>=-112&&x<16?128:0;
+}
 int B14_CA70(){
 X=NZ(Read(1)); // CA70 LDX
 A=NZ(Read(1296+X)); // CA72 LDA
@@ -19488,6 +19500,7 @@ Write(2,A); // CA77 STA
 A=NZ(Read(1280+X)); // CA79 LDA
 Add(Read(218)^255); // CA7C SBC
 Write(14,A); // CA7E STA
+ if(turretBias(X)){Write(2,(r[2]+128)&255);Write(14,0);}
 A=NZ(Read(1312+X)); // CA80 LDA
 C=true; // CA83 SEC
 Add(Read(216)^255); // CA84 SBC
@@ -19726,7 +19739,7 @@ A=NZ(Read(7)); // CBA1 LDA
 A=NZ(A|Read(Word(38)+Y)); // CBA3 ORA
 Write(514+X,A); // CBA5 STA
 A=NZ(Read(2)); // CBA8 LDA
-pendingShot[X/4]=r[1]>=10&&r[1]<=12;pendingDX[X/4]=arenaDelta(r[1]);Write(515+X,A); // CBAA STA
+pendingShot[X/4]=r[1]>=10&&r[1]<=12;pendingDX[X/4]=arenaDelta(r[1])-turretBias(r[1]);Write(515+X,A); // CBAA STA
 A=NZ(Read(144+Y)); // CBAD LDA
 Write(512+X,A); // CBB0 STA
 X=NZ(X +1); // CBB3 INX
@@ -19836,7 +19849,7 @@ A=NZ(Read(7)); // CC1B LDA
 A=NZ(A|Read(Word(38)+Y)); // CC1D ORA
 Write(514+X,A); // CC1F STA
 A=NZ(Read(2)); // CC22 LDA
-pendingShot[X/4]=r[1]>=10&&r[1]<=12;pendingDX[X/4]=arenaDelta(r[1]);Write(515+X,A); // CC24 STA
+pendingShot[X/4]=r[1]>=10&&r[1]<=12;pendingDX[X/4]=arenaDelta(r[1])-turretBias(r[1]);Write(515+X,A); // CC24 STA
 A=NZ(Read(144+Y)); // CC27 LDA
 Write(512+X,A); // CC2A STA
 X=NZ(X -1); // CC2D DEX

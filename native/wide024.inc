@@ -24,6 +24,12 @@ extern int spriteRef[];int wideRef[432*243],worldLeft;int widePix[432*243];
 #include "active.inc"
 #include "cityHall.inc"
 extern bool gameOverScreen;
+// Keep the factory guns unique. Repeat the outer wall panels only.
+static int beltWall(int u){
+ if(u<0)return (u+96)&31;
+ if(u>=256)return 240+((u&16)?(u&15):(15-(u&15)));
+ return u;
+}
 int extend(){
  if(gameOverScreen){
   memset(widePix,0,sizeof widePix);
@@ -58,7 +64,7 @@ int extend(){
   if(arena){
   extern int arenaBG[],arenaColumn(int);
   for(int y=0;y<240;y++)for(int x=0;x<432;x++)
-   widePix[432*(1+y)+x]=arenaBG[256*y+(stage==2?cityHallColumn(x,y):stage==10?factoryColumn(x,y):stage==14?machineColumn(x,y):stage>=16?towerColumn(x,y):arenaColumn(x-88))];
+   widePix[432*(1+y)+x]=arenaBG[256*y+(stage==2?cityHallColumn(x,y):stage==6?beltWall(x-88):stage==10?factoryColumn(x,y):stage==14?machineColumn(x,y):stage>=16?towerColumn(x,y):arenaColumn(x-88))];
  }else for(int i=0;i<48*256;i++)if(hud[i])widePix[432*(1+i/256)+offset+i%256]=under[i],wideRef[432*(1+i/256)+offset+i%256]=0;
  for(int i=0;i<48*256;i++)if(hud[i])widePix[432*(1+i/256)+i%256]=hud[i],wideRef[432*(1+i/256)+i%256]=-1;
  if(!arena){extern void drawExtra(int*,int*,int,int,bool*);drawExtra(widePix+432,wideRef+432,432,offset,nullptr);}

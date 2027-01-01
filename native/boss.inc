@@ -28,16 +28,9 @@ int arenaDelta(int slot){
   return shift;
  }
  if(stage==14)return machineOffset(x);
- if(stage==6&&slot==0)return 0;
- // The left gun fires across the player start. Keep its original timing in
- // the approach lane and interpolate from the widened muzzle, not the centre.
- if(stage==6&&slot>=7){
-   if(x<24)return (x-24)*88/24;
-   if(x<=56)return 0;
-   if(x<168)return (x-56)*96/112;
-   return 96;
- }
-  if(stage==6&&(slot==4||slot==5))return 96; int span=stage==10?61:stage==16?78:stage==17?75:stage==6?68:90;
+ // 2-4: preserve the entire NES jump, shot paths and machine positions.
+ if(stage==6)return 0;
+ int span=stage==10?61:stage==16?78:stage==17?75:90;
  int d=(x-128)*88/span;
  return d< -88?-88:d>88?88:d;
 }
@@ -50,7 +43,7 @@ int arenaColumn(int x){
   int u=x+88;
   return u<32?u:u<64?28:u<144?u-32:u<208?96+(u&7):u<256?u-96:u<304?160+(u&15):u<368?u-144:u<400?226:u-176;
  }
- if(stage==6)return x<16?16+(x&15):x>=256?x-96:x>=144?128+(x&15):x;
+ if(stage==6)return x<16?16+(x&15):x>=240?224+(x&15):x;
  if(x<48)return 48+(x&15);
  if(x>=208)return 192+(x&15);
  return x;
